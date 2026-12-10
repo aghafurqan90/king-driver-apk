@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "766752378229",
+    "project_id": "king-limousine",
+    "storage_bucket": "king-limousine.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:766752378229:android:1cf3e702f181c3edcc573c",
+        "android_client_info": {
+          "package_name": "com.kinglimousine.driver"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCFAP12ZmYuylEUCbJOPs9kOoRxobXeW1w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
