@@ -1,0 +1,13 @@
+{
+  "appId": "com.kinglimousine.driver",
+  "appName": "King Limousine",
+  "webDir": "www",
+  "server": {
+    "url": "https://king-dispatcher.vercel.app/driver.html",
+    "androidScheme": "https",
+    "errorPath": "offline.html"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

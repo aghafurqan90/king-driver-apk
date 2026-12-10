@@ -1,0 +1,15 @@
+{
+  "name": "king-limousine-driver",
+  "version": "1.0.0",
+  "private": true,
+  "description": "King Limousine driver app (Android wrapper)",
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/cli": "7.6.11",
+    "@capacitor/core": "7.6.11",
+    "@capacitor/geolocation": "7.1.8"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "3.0.5"
+  }
+}
