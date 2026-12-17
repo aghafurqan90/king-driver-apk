@@ -23,10 +23,11 @@ jobs:
         run: npx cap add android
       - name: Allow location and notifications
         run: |
-          sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n    <uses-feature android:name="android.hardware.location.gps" android:required="false" />|' android/app/src/main/AndroidManifest.xml
+          sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />\n    <uses-feature android:name="android.hardware.location.gps" android:required="false" />|' android/app/src/main/AndroidManifest.xml
           grep -c ACCESS_FINE_LOCATION android/app/src/main/AndroidManifest.xml
           grep -c POST_NOTIFICATIONS android/app/src/main/AndroidManifest.xml
-          grep -c "android.permission.CAMERA" android/app/src/main/AndroidManifest.xml
+          grep -c FOREGROUND_SERVICE_LOCATION android/app/src/main/AndroidManifest.xml
+          sed -i 's|</resources>|    <string name="capacitor_background_geolocation_notification_channel_name">King Limousine online</string>\n</resources>|' android/app/src/main/res/values/strings.xml
       - name: Add Firebase file (push notifications)
         run: |
           if [ ! -f google-services.json ]; then
@@ -43,11 +44,17 @@ jobs:
         run: npx capacitor-assets generate --android --assetPath assets
       - name: Sync
         run: npx cap sync android
+      - name: Check the background location plugin is included
+        run: |
+          grep -q BackgroundGeolocation android/app/src/main/assets/capacitor.plugins.json || { echo "::error::The background location plugin was not added. Check package.json."; exit 1; }
+          cat android/app/src/main/assets/capacitor.plugins.json
       - name: Build APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+      - name: Show the background service settings (for checking)
+        run: find android/app/build -name AndroidManifest.xml -path "*merged_manifests*" -exec grep -n "BackgroundGeolocationService\|foregroundServiceType\|FOREGROUND_SERVICE" {} \; || true
       - name: Collect APK
         run: |
           mkdir out
