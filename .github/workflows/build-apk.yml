@@ -23,15 +23,10 @@ jobs:
         run: npx cap add android
       - name: Allow location and notifications
         run: |
-          sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />\n    <uses-feature android:name="android.hardware.location.gps" android:required="false" />|' android/app/src/main/AndroidManifest.xml
+          sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n    <uses-feature android:name="android.hardware.location.gps" android:required="false" />|' android/app/src/main/AndroidManifest.xml
           grep -c ACCESS_FINE_LOCATION android/app/src/main/AndroidManifest.xml
           grep -c POST_NOTIFICATIONS android/app/src/main/AndroidManifest.xml
-          grep -c ACCESS_BACKGROUND_LOCATION android/app/src/main/AndroidManifest.xml
-          grep -c FOREGROUND_SERVICE_LOCATION android/app/src/main/AndroidManifest.xml
-      - name: Background location service (keeps tracking with the screen off)
-        run: |
-          sed -i 's|</application>|    <service android:name="com.equimaps.capacitor_background_geolocation.BackgroundGeolocationService" android:enabled="true" android:exported="true" android:foregroundServiceType="location" />\n    </application>|' android/app/src/main/AndroidManifest.xml
-          grep -c BackgroundGeolocationService android/app/src/main/AndroidManifest.xml
+          grep -c "android.permission.CAMERA" android/app/src/main/AndroidManifest.xml
       - name: Add Firebase file (push notifications)
         run: |
           if [ ! -f google-services.json ]; then
